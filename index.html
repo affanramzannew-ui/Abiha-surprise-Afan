@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Noto+Nastaliq+Urdu:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070510;
+      --purple-glow: #7c3aed;
+      --blue-glow: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 20% 15%, rgba(109, 40, 217, 0.28), transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.24), transparent 50%),
+                  var(--bg-void);
+      color: #f8fafc;
+      font-family: "Coolvetica", "Plus Jakarta Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    .font-script {
+      font-family: "Snell Roundhand", "Alex Brush", cursive;
+    }
+    .font-urdu {
+      font-family: "Noto Nastaliq Urdu", serif;
+      line-height: 2.35;
+      direction: rtl;
+    }
+    .text-gradient {
+      background: linear-gradient(120deg, #e9d5ff 0%, #93c5fd 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(15, 11, 34, 0.72);
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(99, 102, 241, 0.12);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0; transform: translateX(34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes zoomOut {
+      from { opacity: 0; transform: scale(1.12); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .anim-fade { animation: fadeInUp 0.85s ease both; }
+    .anim-left { animation: slideLeft 0.8s ease both; }
+    .anim-right { animation: slideRight 0.8s ease both; }
+    .anim-zoom-in { animation: zoomIn 0.85s ease both; }
+    .anim-zoom-out { animation: zoomOut 0.9s ease both; }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <canvas id="confetti" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <main class="relative z-10 min-h-dvh flex flex-col items-center justify-center px-4 py-10">
+    <!-- PAGE 1: Welcome (No birthday mention) -->
+    <section id="page-1" class="page active w-full max-w-2xl">
+      <div class="glass-card rounded-3xl p-7 sm:p-11 text-center anim-zoom-in">
+        <p class="text-xs uppercase tracking-[0.28em] text-purple-300/85 mb-3">A Quiet Corner Just For You</p>
+        <h1 class="font-script text-5xl sm:text-7xl text-gradient mb-4">Abiha Affan</h1>
+        <p class="anim-fade text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-6">
+          Before anything else, step inside for a moment. Someone made this space only to remind you how deeply you matter—my most important person, the calm in my noise, and the favorite part of my world.
+        </p>
+        <button onclick="goToPage(2)" class="anim-zoom-out inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600 hover:brightness-110 transition">
+          Enter Your Surprise →
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: From Muhammad Affan -->
+    <section id="page-2" class="page w-full max-w-2xl">
+      <div class="glass-card rounded-3xl p-7 sm:p-11 text-center anim-left">
+        <p class="text-xs uppercase tracking-[0.26em] text-blue-300/85 mb-2">1 Year Together • Turning 19</p>
+        <h2 class="font-script text-4xl sm:text-6xl text-gradient mb-4">From Muhammad Affan</h2>
+        <p class="anim-right text-slate-200 text-base sm:text-lg leading-relaxed mb-5">
+          This little world is from <strong class="text-purple-200">Muhammad Affan</strong> to <strong class="text-blue-200">Abiha Affan</strong>. One whole year of us, and every single day has proven that loving you is the truest thing I have ever known.
+        </p>
+        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto mb-7 text-sm">
+          <div class="rounded-2xl bg-purple-950/50 border border-purple-400/25 p-3">
+            <div class="text-purple-300 text-xs">Our Journey</div>
+            <div class="text-lg font-semibold">1 Year</div>
+          </div>
+          <div class="rounded-2xl bg-blue-950/50 border border-blue-400/25 p-3">
+            <div class="text-blue-300 text-xs">Milestone</div>
+            <div class="text-lg font-semibold">19 • 30 Dec</div>
+          </div>
+        </div>
+        <div class="flex justify-center gap-3">
+          <button onclick="goToPage(1)" class="rounded-full px-5 py-2.5 text-sm border border-purple-300/30 text-purple-100">← Back</button>
+          <button onclick="goToPage(3)" class="rounded-full px-7 py-2.5 text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600">Next →</button>
+        </div>
+      </div>
+    </section>
+    <!-- PAGE 3: Birthday Wish (Muslim perspective, ~500 words) -->
+    <section id="page-3" class="page w-full max-w-3xl">
+      <div class="glass-card rounded-3xl p-7 sm:p-11 anim-right">
+        <p class="text-xs uppercase tracking-[0.26em] text-purple-300/85 text-center mb-2">30 December • Turning 19</p>
+        <h2 class="font-script text-4xl sm:text-6xl text-gradient text-center mb-6">Happy Birthday, Abiha</h2>
+        <div class="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed max-h-[56vh] overflow-y-auto pr-2">
+          <p class="anim-fade">
+            Bismillah-ir-Rahman-ir-Rahim. My dearest Abiha Affan, as you step into nineteen on this thirtieth of December, my heart fills with a gratitude so deep that ordinary words can barely hold it. Before anything else, I thank Allah Subhanahu wa Ta'ala for creating you, for breathing light into your soul, and for allowing our paths to cross for one unforgettable year. In a world that moves too fast and forgets what is sacred, you have been my most important person—the one whose presence makes even silence feel like mercy.
+          </p>
+          <p class="anim-left">
+            Turning nineteen is not just another number on a calendar; it is a quiet milestone of growth, patience, resilience, and becoming. Over this past year together, I have seen your softness, your intelligence, your honesty, and the rare grace with which you carry yourself. You are not merely someone I love; you are the standard of warmth in my life. Whenever my mind is heavy, thinking of you brings back balance. Whenever I need courage, remembering your faith and your heart reminds me to stand taller.
+          </p>
+          <p class="anim-right">
+            As a Muslim, I know that true love is never just possession—it is amanah, respect, loyalty, and constant dua. Every time I raise my hands after salah, your name comes before my own wishes. I ask Ar-Rahman to crown your nineteenth year with barakah, sakinah, clarity, and iman that never wavers. May your tears always be tears of gratitude, may your laughter stay pure, and may every door of khair open for you effortlessly.
+          </p>
+          <p class="anim-zoom-in">
+            I pray that your goals and your moto in life rise higher than your fears, and that every effort you put into your future returns to you multiplied with honor. May Allah keep you shielded from envy, hidden harm, and every evil eye, surrounding you only with sincere hearts who wish you well. You deserve a life that feels as gentle as your intentions.
+          </p>
+          <p class="anim-fade">
+            One year with you has taught me that love is proven in consistency—in showing up, in protecting dignity, and in choosing each other even on ordinary days. No matter how seasons shift, you will always remain my priority, my confidante, and the prayer I refuse to give up on. Happy nineteenth birthday, Abiha. May this year bring you closer to Allah, closer to your dreams, and forever closer to a life of peace.
+          </p>
+        </div>
+        <div class="flex justify-center gap-3 mt-7">
+          <button onclick="goToPage(2)" class="rounded-full px-5 py-2.5 text-sm border border-purple-300/30 text-purple-100">← Back</button>
+          <button onclick="goToPage(4)" class="rounded-full px-7 py-2.5 text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600">My Duas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Duas -->
+    <section id="page-4" class="page w-full max-w-3xl">
+      <div class="glass-card rounded-3xl p-7 sm:p-11 anim-zoom-out">
+        <p class="text-xs uppercase tracking-[0.26em] text-blue-300/85 text-center mb-2">Sincere Prayers From My Heart</p>
+        <h2 class="font-script text-4xl sm:text-6xl text-gradient text-center mb-3">My Duas For You</h2>
+        <p class="text-slate-300 text-center text-sm sm:text-base mb-7">Every prayer I make has your name woven into it.</p>
+        <div class="grid sm:grid-cols-2 gap-4 text-left">
+          <div class="anim-left rounded-2xl p-5 bg-purple-950/45 border border-purple-400/25">
+            <h3 class="font-semibold text-purple-200 mb-1.5">1. Your Safety &amp; Peace</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">Ya Allah, keep Abiha safe in every step, every journey, and every silent hour. Grant her health, strength, and unshakeable peace.</p>
+          </div>
+          <div class="anim-right rounded-2xl p-5 bg-blue-950/45 border border-blue-400/25">
+            <h3 class="font-semibold text-blue-200 mb-1.5">2. Our Nikah &amp; Future</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">Ya Rabb, unite us in halal marriage when the time is right, making our home a sanctuary of love, mercy, and taqwa.</p>
+          </div>
+          <div class="anim-fade rounded-2xl p-5 bg-indigo-950/50 border border-indigo-400/25">
+            <h3 class="font-semibold text-indigo-200 mb-1.5">3. Success In Her Moto</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">Bless her purpose, ambition, and life's moto with clarity, confidence, and lasting success in both dunya and akhirah.</p>
+          </div>
+          <div class="anim-zoom-in rounded-2xl p-5 bg-violet-950/45 border border-violet-400/25">
+            <h3 class="font-semibold text-violet-200 mb-1.5">4. Protection From Evil Eye</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">Guard her with Al-Mu'awwidhatain from every hasad, nazar, and hidden harm—seen or unseen.</p>
+          </div>
+        </div>
+        <div class="flex justify-center gap-3 mt-7">
+          <button onclick="goToPage(3)" class="rounded-full px-5 py-2.5 text-sm border border-purple-300/30 text-purple-100">← Back</button>
+          <button onclick="goToPage(5)" class="rounded-full px-7 py-2.5 text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600">Final Page →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Thank You & Urdu Poetry -->
+    <section id="page-5" class="page w-full max-w-2xl">
+      <div class="glass-card rounded-3xl p-7 sm:p-11 text-center anim-zoom-in">
+        <p class="text-xs uppercase tracking-[0.26em] text-purple-300/85 mb-2">From The Bottom Of My Heart</p>
+        <h2 class="font-script text-4xl sm:text-6xl text-gradient mb-4">Thank You For Reading</h2>
+        <p class="anim-fade text-slate-200 text-sm sm:text-base leading-relaxed mb-7">
+          Thank you for giving your time, your eyes, and your heart to every word here. You will always be my most important person—today, tomorrow, and always.
+        </p>
+        <div class="rounded-2xl p-6 bg-gradient-to-b from-purple-950/65 to-blue-950/55 border border-purple-300/25 mb-7">
+          <p class="font-urdu text-xl sm:text-2xl text-purple-100">
+            تیری صورت میں ہے عالم میں بہاروں کو ثبات<br />
+            تیری آنکھوں کے سوا دنیا میں رکھا کیا ہے<br />
+            تو جو مل جائے تو تقدیر نگوں ہو جائے<br />
+            یوں نہ تھا، میں نے فقط چاہا تھا یوں ہو جائے
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="goToPage(4)" class="rounded-full px-5 py-2.5 text-sm border border-purple-300/30 text-purple-100">← Back</button>
+          <button onclick="launchConfetti()" class="rounded-full px-6 py-2.5 text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600">Celebrate ✨</button>
+          <button onclick="goToPage(1)" class="rounded-full px-5 py-2.5 text-sm border border-blue-300/30 text-blue-100">Start Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goToPage(num) {
+      document.querySelectorAll(".page").forEach((el) => el.classList.remove("active"));
+      const target = document.getElementById("page-" + num);
+      if (target) {
+        target.classList.add("active");
+        target.querySelectorAll("[class*='anim-']").forEach((node) => {
+          node.style.animation = "none";
+          void node.offsetHeight;
+          node.style.animation = "";
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (num === 5) launchConfetti();
+      }
+    }
+
+    const starCanvas = document.getElementById("starfield");
+    const sCtx = starCanvas.getContext("2d");
+    let stars = [];
+
+    function resizeStars() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.8 + 0.4,
+        a: Math.random(),
+        da: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
+      }));
+    }
+
+    function animateStars() {
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      for (const st of stars) {
+        st.a += st.da;
+        if (st.a <= 0.1 || st.a >= 1) st.da *= -1;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(216, 180, 254, ${st.a})`;
+        sCtx.fill();
+      }
+      requestAnimationFrame(animateStars);
+    }
+
+    const confettiCanvas = document.getElementById("confetti");
+    const cCtx = confettiCanvas.getContext("2d");
+    let pieces = [];
+    let animating = false;
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ["#a855f7", "#3b82f6", "#e9d5ff", "#93c5fd", "#c084fc"];
+      pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * -confettiCanvas.height * 0.5,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 5 + 3,
+        vy: Math.random() * 3 + 2,
+        vx: (Math.random() - 0.5) * 2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.15,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+      if (!animating) {
+        animating = true;
+        stepConfetti();
+      }
+    }
+
+    function stepConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > confettiCanvas.height * 0.8) p.life -= 0.03;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      }
+      pieces = pieces.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 30);
+      if (pieces.length > 0) {
+        requestAnimationFrame(stepConfetti);
+      } else {
+        animating = false;
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      resizeStars();
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    });
+
+    resizeStars();
+    animateStars();
+  </script>
+</body>
+</html>
